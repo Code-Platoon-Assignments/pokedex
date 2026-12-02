@@ -7,6 +7,8 @@ RUN pip install -r requirements.txt
 
 COPY . .
 
+RUN SECRET_KEY=only-for-collectstatic python manage.py collectstatic --noinput
+
 EXPOSE 8000
 
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+CMD ["sh", "-c", "python manage.py migrate && gunicorn pokedex_proj.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 2"]

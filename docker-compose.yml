@@ -13,6 +13,10 @@ services:
 
   backend:
     build: ./server
+    command: python manage.py runserver 0.0.0.0:8000
+    environment:
+      SECRET_KEY: local-development-key-not-for-production
+      DEBUG: "True"
     ports:
       - "8000:8000"
     volumes:
